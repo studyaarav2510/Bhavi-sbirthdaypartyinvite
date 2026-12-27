@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mom’s 20th birthday (again!)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#2b1750;--dusk:#7a2f73;--rose:#ff6f9f;--gold:#ffd166;--cream:#fff6ee;--ink:#35174a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--cream);text-align:center;min-height:100vh;background:linear-gradient(var(--sky),var(--dusk) 60%,#d9577f) fixed;overflow-x:hidden}
+main{max-width:430px;margin:auto;padding:0 20px 40px;position:relative;z-index:1}
+.lights{display:flex;justify-content:space-between;border-top:2px solid #ffffff55;padding:0 8px}
+.lights i{width:12px;height:17px;margin-top:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 4px #ffd16699;animation:tw 1.6s infinite alternate}
+.lights i:nth-child(even){animation-delay:.8s;margin-top:16px}
+@keyframes tw{to{opacity:.35}}
+h1{font:400 2.6rem/1.35 Pacifico,cursive;margin-top:28px}
+.age{font-size:8rem;font-weight:600;line-height:1.1;display:flex;justify-content:center;gap:18px;align-items:center}
+.old{position:relative;opacity:.65;font-size:5rem}
+.old::after{content:"";position:absolute;left:-8px;top:50%;height:9px;width:0;background:var(--rose);border-radius:9px;transform:rotate(-14deg);animation:cut .5s 1s forwards}
+@keyframes cut{to{width:calc(100% + 16px)}}
+.new{color:var(--gold);transform:scale(0);animation:pop .7s 1.6s cubic-bezier(.3,1.8,.5,1) forwards}
+@keyframes pop{to{transform:scale(1) rotate(6deg)}}
+.cake{font-size:4rem;animation:bob 2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-10px) rotate(5deg)}}
+.card{background:var(--cream);color:var(--ink);border-radius:28px;padding:26px 20px;margin-top:22px;box-shadow:0 14px 40px #0004}
+.card p{font-size:1.15rem;margin:8px 0}
+.card strong{display:block;font-size:1.5rem}
+a{color:#b32662}
+button,input{font:600 1.15rem Fredoka,sans-serif;width:100%;padding:15px;border-radius:50px;margin-top:12px}
+button{border:0;background:var(--rose);color:var(--ink);cursor:pointer}
+button.alt{background:transparent;border:2px solid var(--ink)}
+input{border:2px solid var(--dusk);text-align:center}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold)}
+[hidden]{display:none!important}
+.float{position:fixed;bottom:-80px;font-size:2.4rem;animation:up 12s linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-120vh) rotate(20deg)}}
+.bit{position:fixed;top:-20px;width:10px;height:14px;z-index:5;animation:fall 2.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.float,.bit{display:none}*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+#intro{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;background:radial-gradient(circle at 50% 55%,var(--dusk),var(--sky) 70%);transition:clip-path 1s ease-in-out,visibility 1s;clip-path:circle(150% at 50% 50%)}
+.open #intro{clip-path:circle(0 at 50% 50%);visibility:hidden}
+#intro h1 span{display:inline-block;opacity:0;animation:drop .6s cubic-bezier(.3,1.8,.5,1) forwards}
+#intro h1 span:nth-child(2){animation-delay:.25s}#intro h1 span:nth-child(3){animation-delay:.5s}#intro h1 span:nth-child(4){animation-delay:.75s}#intro h1 span:nth-child(5){animation-delay:1s}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-15deg)}to{opacity:1;transform:none}}
+#intro .age{min-height:11rem}
+#intro .old{opacity:0;animation:drop .6s 1.7s forwards}
+#intro .old::after{animation-delay:2.9s}
+#intro .new{animation-delay:3.6s;text-shadow:0 0 30px var(--gold)}
+.again{opacity:0;font-size:1.3rem;animation:drop .5s 4.4s forwards}
+#skip{position:absolute;bottom:30px;width:auto;padding:8px 26px;color:var(--cream);border-color:var(--cream);font-size:1rem}
+main{opacity:0;transform:translateY(60px) scale(.9);transition:1s .4s}
+.open main{opacity:1;transform:none}
+.g{color:var(--gold);font-size:1.6rem}
+.count{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.count div{background:#ffffff22;border-radius:18px;padding:10px 0;width:80px;font-size:.9rem}
+.count b{display:block;font-size:2rem;color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.bit{display:none}#intro *{animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<span class="float" style="left:4%">🎈</span><span class="float" style="left:84%;animation-delay:4s">🎈</span><span class="float" style="left:72%;animation-delay:8s">💖</span>
+<div id="intro">
+  <h1><span>Our</span> <span>favourite</span> <span>girl</span> <span>is</span> <span>turning</span></h1>
+  <div class="age" aria-label="not 40, 20"><span class="old">40</span><span class="new">20</span></div>
+  <p class="again">(Again. Don’t argue.) 👑</p>
+  <button id="skip" class="alt">Skip</button>
+</div>
+<main>
+  <div class="cake" aria-hidden="true">🎂</div>
+  <h1>You’re invited!</h1>
+  <p>Our favourite girl is turning <s>40</s> <b class="g">20</b></p>
+  <div class="count" id="count"></div>
+
+  <section class="card">
+    <p>Come celebrate Mom’s birthday with us!</p>
+    <p><strong>Wednesday, 30 December</strong>7:30 PM</p>
+    <p><strong>The Hive Rooftop Cafe</strong>Sindhu Bhavan Road, Ahmedabad</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&query=The+Hive+Rooftop+Cafe+Sindhu+Bhavan+Ahmedabad" target="_blank" rel="noopener">Get directions</a></p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <div id="ask">
+      <strong>Will you be there?</strong>
+      <button data-a="Yes">I will join 🥳</button>
+      <button class="alt" data-a="No">I can’t make it 🥺</button>
+    </div>
+    <form id="form" hidden>
+      <strong id="head"></strong>
+      <input id="name" placeholder="Your name" aria-label="Your name" required maxlength="60">
+      <button id="send">Send my RSVP</button>
+      <button type="button" class="alt" id="back">Go back</button>
+    </form>
+    <div id="done" hidden><strong id="thanks"></strong><p id="note"></p></div>
+  </section>
+</main>
+<script>
+// Paste your Google Form details here
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdiOtYDAncHwMR-fukn5Dy9X9Twl5_c38HdplvfzxTBksuPtw/formResponse";   // ends in /formResponse
+const NAME_ID = "entry.2015235239";    // entry.123
+const ANSWER_ID = "";  // entry.456
+
+const $ = id => document.getElementById(id);
+let answer = "";
+const show = id => ["ask","form","done"].forEach(x => $(x).hidden = x !== id);
+document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+  answer = b.dataset.a;
+  $("head").textContent = answer === "Yes" ? "Yay! Who’s coming?" : "Aww. Who’s this?";
+  show("form"); $("name").focus();
+});
+$("back").onclick = () => show("ask");
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("name").value.trim();
+  if (!name) return;
+  $("send").disabled = true;
+  if (FORM_URL) {
+    try {
+      await fetch(FORM_URL, {method:"POST", mode:"no-cors", body:new URLSearchParams(ANSWER_ID ? {[NAME_ID]:name, [ANSWER_ID]:answer} : {[NAME_ID]:name + " - " + (answer === "Yes" ? "Coming" : "Not coming")})});
+    } catch {
+      $("send").disabled = false;
+      $("send").textContent = "No connection. Tap to retry";
+      return;
+    }
+  }
+  $("thanks").textContent = answer === "Yes" ? "See you on the rooftop, " + name + "! 💃" : "We’ll miss you, " + name + " 💌";
+  $("note").textContent = FORM_URL ? "Your RSVP is sent." : "Preview only: this RSVP was not saved.";
+  show("done");
+  if (answer === "Yes") party();
+};
+function party() {
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement("i");
+    c.className = "bit";
+    c.style.cssText = `left:${Math.random()*100}%;background:${["#ff6f9f","#ffd166","#7ee0c3","#9b8cff"][i%4]};animation-delay:${Math.random()}s`;
+    document.body.append(c); setTimeout(() => c.remove(), 4000);
+  }
+}
+document.body.style.overflow = "hidden";
+function openInvite() {
+  if (document.body.classList.contains("open")) return;
+  document.body.classList.add("open");
+  document.body.style.overflow = "";
+  scrollTo(0, 0);
+}
+$("skip").onclick = openInvite;
+setTimeout(() => { if (!document.body.classList.contains("open")) party(); }, 3800);
+setTimeout(openInvite, 6500);
+
+const when = new Date("2026-12-30T19:30:00+05:30");
+function tick() {
+  const m = Math.floor((when - Date.now()) / 60000);
+  $("count").innerHTML = m <= 0 ? "It’s party time! 🎉" :
+    [[Math.floor(m/1440),"days"],[Math.floor(m/60)%24,"hours"],[m%60,"mins"]]
+      .map(([n,l]) => `<div><b>${n}</b>${l}</div>`).join("");
+}
+tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>
